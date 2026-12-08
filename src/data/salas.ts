@@ -132,11 +132,27 @@ export const salas: Sala[] = [
   },
 ];
 
+/**
+ * Preço de entrada ("a partir de") mostrado na primeira tela e nas dúvidas.
+ * Confirmado pela Jennifer em 08/12/2026: a sala mais em conta DISPONÍVEL sai por R$ 985/mês,
+ * com condomínio, luz e mobília inclusos. É só o piso: os cards por tamanho seguem "Valor sob consulta".
+ * Quando essa sala for alugada, o piso muda: atualizar aqui (ou `null` para esconder o preço).
+ */
+export const precoAPartirDe: { valorMensal: number; inclui: string } | null = {
+  valorMensal: 985,
+  inclui: "condomínio, luz e mobília inclusos",
+};
+
 const formatadorReais = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
   maximumFractionDigits: 0,
 });
+
+/** "R$ 985" (sem centavos). */
+export function formatarReais(valor: number) {
+  return formatadorReais.format(valor);
+}
 
 export function textoValor(sala: Sala) {
   return sala.valorMensal === null

@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BotaoVisita } from "@/components/aluguel/BotaoVisita";
-import { depoimentos } from "@/data/salas";
+import { depoimentos, formatarReais, precoAPartirDe } from "@/data/salas";
 import { mapsEmbedSrc, OFFICE_ADDRESS_SHORT } from "@/lib/location";
 
 const tituloClasse =
@@ -168,7 +168,9 @@ export function Depoimentos() {
 const duvidas = [
   {
     p: "Qual é o valor?",
-    r: "O valor é mensal e depende do tamanho da sala. Agende a visita pelo WhatsApp para conhecer as opções.",
+    r: precoAPartirDe
+      ? `As salas privativas saem a partir de ${formatarReais(precoAPartirDe.valorMensal)} por mês, com ${precoAPartirDe.inclui}. O valor muda com o tamanho da sala: agende a visita pelo WhatsApp para conhecer as opções.`
+      : "O valor é mensal e depende do tamanho da sala. Agende a visita pelo WhatsApp para conhecer as opções.",
   },
   {
     p: "O espaço é compartilhado?",
