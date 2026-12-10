@@ -127,7 +127,7 @@ export default function AssinaturaMetaAdsPage() {
               O que vem na assinatura de R$ 200
             </h2>
 
-            <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12">
+            <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12">
               <div className="rounded-[1.75rem] bg-[#0D3B45] p-5 text-white min-[380px]:p-6 shadow-xl shadow-[#0D3B45]/25 sm:p-8">
                 <p className="font-display text-sm font-bold uppercase tracking-[0.12em] text-[#FF9A45]">
                   Endereço comercial e fiscal
