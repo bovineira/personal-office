@@ -186,3 +186,87 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Página /assinatura-metaads ---------- */
+
+/* Entrada da primeira tela: uma vez só, no carregamento, em cascata curta (--d = atraso). */
+@keyframes assina-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .assina-entra {
+    animation: assina-entra 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+/* Botão de assinar: um brilho atravessa uma vez depois que a página abre e de novo no hover. */
+@keyframes assina-brilho {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.botao-assinar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.botao-assinar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.botao-assinar:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.botao-assinar:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.botao-assinar:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.botao-assinar .seta {
+  transition: transform 0.2s ease;
+}
+
+.botao-assinar:hover .seta {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao-assinar::after {
+    animation: assina-brilho 1.1s ease-in-out 1.4s 1 both;
+  }
+
+  .botao-assinar:hover::after {
+    animation: assina-brilho 0.9s ease-in-out 1 both;
+  }
+}

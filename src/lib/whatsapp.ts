@@ -4,6 +4,7 @@ export const WHATSAPP_PHONE = "5511987150043";
 export const WHATSAPP_MESSAGES = {
   assinatura: "Olá! Quero conhecer os planos da Personal Office.",
   aluguel: "Olá! Quero agendar uma visita para conhecer as salas da Personal Office.",
+  enderecoComercial: "Olá! Quero assinar o endereço comercial da Personal Office.",
 } as const;
 
 export type WhatsAppPage = keyof typeof WHATSAPP_MESSAGES;
@@ -47,4 +48,20 @@ export function describeOrigin(search: string) {
 
   const parts = [source && `via ${source}`, ref && `ref: ${ref}`].filter(Boolean);
   return parts.length > 0 ? ` (${parts.join(", ")})` : "";
+}
+
+/** Fontes que o anúncio do Meta (Facebook/Instagram) costuma deixar na URL. */
+const META_UTM_SOURCES = ["facebook", "fb", "instagram", "ig", "meta"];
+
+/**
+ * Igual a `describeOrigin`, mas reconhece clique de anúncio do Meta (`fbclid` ou utm_source do
+ * Facebook/Instagram) como "via Meta Ads". Usada só na /assinatura-metaads; as outras páginas
+ * seguem com `describeOrigin` sem mudança. `?origem=` continua com prioridade.
+ */
+export function describeOriginMeta(search: string) {
+  const params = new URLSearchParams(search);
+  const source = (params.get("utm_source") ?? "").toLowerCase();
+  const fromMeta = Boolean(params.get("fbclid")) || META_UTM_SOURCES.includes(source);
+  if (!params.get("origem") && fromMeta) params.set("origem", "Meta Ads");
+  return describeOrigin(`?${params.toString()}`);
 }

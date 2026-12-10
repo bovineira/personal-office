@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import {
   buildWhatsAppUrl,
   describeOrigin,
+  describeOriginMeta,
   WHATSAPP_MESSAGES,
   type WhatsAppPage,
 } from "@/lib/whatsapp";
@@ -26,4 +27,10 @@ export function useWhatsAppUrl(page: WhatsAppPage) {
 export function useWhatsAppUrlFor(message: string, suffix = "") {
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
   return buildWhatsAppUrl(message + describeOrigin(search) + suffix);
+}
+
+/** Link da /assinatura-metaads: mensagem de assinatura + origem (reconhece clique do Meta Ads). */
+export function useWhatsAppUrlMeta() {
+  const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
+  return buildWhatsAppUrl(WHATSAPP_MESSAGES.enderecoComercial + describeOriginMeta(search));
 }
