@@ -26,7 +26,7 @@ const incluso = [
 
 /**
  * LP /assinatura-metaads: leads do Meta Ads, duas dobras, celular primeiro.
- * Único CTA: "Assinar meu endereço" (wa.me, medido pelo GTM do layout do grupo "(site)").
+ * Único CTA: "Assinar meu endereço" (wa.me, medido pelo GTM do layout do grupo "(site)" e pelo Pixel do Meta).
  * Planos e textos vêm da home (Plans.tsx e HeroTeste01.tsx): nada novo prometido aqui.
  */
 export default function AssinaturaMetaAdsPage() {

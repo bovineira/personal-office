@@ -35,33 +35,27 @@ function capitalize(value: string) {
 /** Parâmetros que o Google Ads acrescenta sozinho na URL de destino. */
 const GOOGLE_ADS_PARAMS = ["gclid", "gbraid", "wbraid", "gad_source", "gad_campaignid"];
 
+/** Fontes que o anúncio do Meta (Facebook/Instagram) costuma deixar na URL. */
+const META_UTM_SOURCES = ["facebook", "fb", "instagram", "ig", "meta"];
+
 /**
- * Origem da visita a partir da URL: `?origem=` tem prioridade; sem ele, reconhece clique do Google Ads.
- * `?ref=` acrescenta quem indicou. Sem nenhum sinal, devolve "" (não inventa origem).
+ * Origem da visita a partir da busca da URL (ou da origem guardada, ver `lib/atribuicao`).
+ * Prioridade: `?origem=`; depois clique do Google Ads; depois clique do Meta Ads (`fbclid` ou
+ * utm_source do Facebook/Instagram). `utm_campaign` entra como "camp:" para a Jennifer saber de
+ * qual campanha veio, e `?ref=` como quem indicou. Sem nenhum sinal, devolve "" (não inventa origem).
  */
 export function describeOrigin(search: string) {
   const params = new URLSearchParams(search);
   const origem = cleanParam(params.get("origem"));
   const ref = cleanParam(params.get("ref"));
-  const source =
-    capitalize(origem) || (GOOGLE_ADS_PARAMS.some((key) => params.get(key)) ? "Google" : "");
+  const campanha = cleanParam(params.get("utm_campaign"));
+  const utmSource = (params.get("utm_source") ?? "").toLowerCase();
+  const fromGoogle = GOOGLE_ADS_PARAMS.some((key) => params.get(key));
+  const fromMeta = Boolean(params.get("fbclid")) || META_UTM_SOURCES.includes(utmSource);
+  const source = capitalize(origem) || (fromGoogle ? "Google" : fromMeta ? "Meta Ads" : "");
 
-  const parts = [source && `via ${source}`, ref && `ref: ${ref}`].filter(Boolean);
+  const parts = [source && `via ${source}`, campanha && `camp: ${campanha}`, ref && `ref: ${ref}`].filter(
+    Boolean,
+  );
   return parts.length > 0 ? ` (${parts.join(", ")})` : "";
-}
-
-/** Fontes que o anúncio do Meta (Facebook/Instagram) costuma deixar na URL. */
-const META_UTM_SOURCES = ["facebook", "fb", "instagram", "ig", "meta"];
-
-/**
- * Igual a `describeOrigin`, mas reconhece clique de anúncio do Meta (`fbclid` ou utm_source do
- * Facebook/Instagram) como "via Meta Ads". Usada só na /assinatura-metaads; as outras páginas
- * seguem com `describeOrigin` sem mudança. `?origem=` continua com prioridade.
- */
-export function describeOriginMeta(search: string) {
-  const params = new URLSearchParams(search);
-  const source = (params.get("utm_source") ?? "").toLowerCase();
-  const fromMeta = Boolean(params.get("fbclid")) || META_UTM_SOURCES.includes(source);
-  if (!params.get("origem") && fromMeta) params.set("origem", "Meta Ads");
-  return describeOrigin(`?${params.toString()}`);
 }

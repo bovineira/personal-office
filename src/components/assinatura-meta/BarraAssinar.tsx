@@ -33,7 +33,7 @@ export function BarraAssinar() {
         visivel ? "translate-y-0" : "translate-y-[130%]"
       }`}
     >
-      <BotaoAssinar detalhe="R$ 200/mês · sem fidelidade" />
+      <BotaoAssinar id="cta-barra" detalhe="R$ 200/mês · sem fidelidade" />
     </div>
   );
 }

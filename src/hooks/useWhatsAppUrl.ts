@@ -1,16 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { buscaAtribuida } from "@/lib/atribuicao";
 import {
   buildWhatsAppUrl,
   describeOrigin,
-  describeOriginMeta,
   WHATSAPP_MESSAGES,
   type WhatsAppPage,
 } from "@/lib/whatsapp";
 
 const subscribe = () => () => {};
-const getSearch = () => window.location.search;
+/** Origem da URL atual ou, se ela não tiver, a guardada na primeira página da visita. */
+const getSearch = () => buscaAtribuida(window.location.search);
 const getServerSearch = () => "";
 
 /**
@@ -29,8 +30,8 @@ export function useWhatsAppUrlFor(message: string, suffix = "") {
   return buildWhatsAppUrl(message + describeOrigin(search) + suffix);
 }
 
-/** Link da /assinatura-metaads: mensagem de assinatura + origem (reconhece clique do Meta Ads). */
+/** Link da /assinatura-metaads: mensagem de assinatura do endereço comercial + origem. */
 export function useWhatsAppUrlMeta() {
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
-  return buildWhatsAppUrl(WHATSAPP_MESSAGES.enderecoComercial + describeOriginMeta(search));
+  return buildWhatsAppUrl(WHATSAPP_MESSAGES.enderecoComercial + describeOrigin(search));
 }

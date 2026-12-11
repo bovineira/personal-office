@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 /**
  * Landing /sala-reuniao: aluguel mensal de sala comercial (Frente 2 do Google Ads).
  * Design aprovado pelo cliente em 23/11/2026 (era a página de teste /v2/sala-comercial).
- * Único CTA: "Agendar visita" (links wa.me, medidos pelo GTM do layout do grupo "(site)").
+ * Único CTA: "Agendar visita" (links wa.me, medidos pelo GTM do layout do grupo "(site)" e pelo Pixel do Meta).
  */
 export default function SalaReuniaoPage() {
   return (

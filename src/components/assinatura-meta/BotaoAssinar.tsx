@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * Único CTA da /assinatura-metaads: link wa.me (o GTM do grupo "(site)" mede o clique).
+ * Único CTA da /assinatura-metaads: link wa.me (o GTM do grupo "(site)" e o Pixel do Meta, em `instrumentation-client.ts`, medem o clique).
  * Laranja da marca com texto escuro (contraste AA), ícone em selo escuro e brilho único no load.
  */
 export function BotaoAssinar({ id, className = "", detalhe = "Atendimento pelo WhatsApp" }: Props) {
