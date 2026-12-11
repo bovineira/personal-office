@@ -11,6 +11,7 @@ import {
   Wifi,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { BotaoVisita } from "@/components/aluguel/BotaoVisita";
 import { depoimentos, formatarReais, precoAPartirDe } from "@/data/salas";
 import { mapsEmbedSrc, OFFICE_ADDRESS_SHORT } from "@/lib/location";
@@ -233,7 +234,7 @@ export function CtaFinal() {
       />
       <p className="mt-20 text-sm text-white/60">{OFFICE_ADDRESS_SHORT}</p>
       <p className="mt-1 text-sm text-white/60">
-        © {new Date().getFullYear()} Personal Office. Todos os direitos reservados.
+        © {new Date().getFullYear()} Personal Office. Todos os direitos reservados. · <Link href="/privacidade" className="inline-block py-2 underline underline-offset-2 hover:opacity-80">Política de privacidade</Link>
       </p>
     </footer>
   );

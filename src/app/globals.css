@@ -270,3 +270,29 @@ body {
     animation: assina-brilho 0.9s ease-in-out 1 both;
   }
 }
+
+/* ── Aviso de cookies ─────────────────────────────────────────────── */
+/* No celular, quando a barra fixa de CTA está na tela, o aviso sobe para cima dela. */
+@media (max-width: 1023.98px) {
+  html:has([data-barra-fixa][data-visivel="true"]) .aviso-cookies {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-cookies {
+    animation: aviso-cookies-entra 0.35s ease-out both;
+    transition: bottom 0.3s ease;
+  }
+}
+
+@keyframes aviso-cookies-entra {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -8,7 +8,10 @@
  *
  * Só carrega o Pixel de verdade no domínio publicado. Em localhost e nas prévias da Vercel os
  * eventos vão para `window.__pixelTeste` e para o console, sem sair do navegador.
+ * Quem recusou os cookies do Meta no aviso (`lib/consentimento`) fica sem Pixel.
  */
+
+import { guardarEscolhaCookies, metaRecusado } from "@/lib/consentimento";
 
 export const PIXEL_ID = "1219490657076545";
 
@@ -78,6 +81,10 @@ function carregarPixelDeTeste(w: PixelWindow) {
 export function iniciarPixel() {
   const w = window as PixelWindow;
   if (w.fbq) return;
+  if (metaRecusado()) {
+    w.fbq = () => {};
+    return;
+  }
   if (DOMINIOS_PUBLICADOS.includes(window.location.hostname)) carregarPixelReal(w);
   else carregarPixelDeTeste(w);
   fbq("init", PIXEL_ID);
@@ -123,6 +130,14 @@ function aoClicar(evento: MouseEvent) {
     },
     { eventID: novoEventId() },
   );
+}
+
+/** "Recusar os do Meta": guarda a escolha e manda o Pixel parar de enviar nesta página. */
+export function recusarPixel() {
+  guardarEscolhaCookies("recusou-meta");
+  fbq("consent", "revoke");
+  const w = window as PixelWindow;
+  w.fbq = () => {};
 }
 
 /** Contact em todo clique (normal ou com o botão do meio) em link wa.me do site. */

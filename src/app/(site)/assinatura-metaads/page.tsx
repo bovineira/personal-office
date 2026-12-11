@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Check, MapPin } from "lucide-react";
 import { BarraAssinar } from "@/components/assinatura-meta/BarraAssinar";
 import { BotaoAssinar } from "@/components/assinatura-meta/BotaoAssinar";
@@ -182,7 +183,9 @@ export default function AssinaturaMetaAdsPage() {
               <p>
                 Personal Office · Av. Engº Caetano Álvares, 530 · Casa Verde · São Paulo, SP
               </p>
-              <p>WhatsApp (11) 98715-0043 · © {new Date().getFullYear()} Personal Office</p>
+              <p>
+                WhatsApp (11) 98715-0043 · © {new Date().getFullYear()} Personal Office · <Link href="/privacidade" className="inline-block py-2 underline underline-offset-2 hover:opacity-80">Política de privacidade</Link>
+              </p>
             </footer>
           </div>
         </section>

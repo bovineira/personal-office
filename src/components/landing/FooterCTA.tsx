@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Globe } from "lucide-react";
 import { fadeUp, softSpring } from "@/lib/motion";
 import { useWhatsAppUrl } from "@/hooks/useWhatsAppUrl";
@@ -119,7 +120,7 @@ export function FooterCTA() {
         </div>
 
         <p className="mt-16 text-center text-sm text-teal-200/70">
-          © {new Date().getFullYear()} Personal Office. Todos os direitos reservados.
+          © {new Date().getFullYear()} Personal Office. Todos os direitos reservados. · <Link href="/privacidade" className="inline-block py-2 underline underline-offset-2 hover:opacity-80">Política de privacidade</Link>
         </p>
       </div>
     </footer>

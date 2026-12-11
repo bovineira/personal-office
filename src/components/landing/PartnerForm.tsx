@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
+import Link from "next/link";
 import {
   buildPartnerWhatsAppUrl,
   trackLeadImobiliaria,
@@ -166,7 +167,11 @@ export function PartnerForm({ location }: PartnerFormProps) {
       </p>
       <p className="mt-3 text-center text-xs leading-relaxed text-zinc-600">
         Seu nome e CRECI vão na mensagem de WhatsApp e são usados apenas para contato sobre a
-        parceria. {/* TODO: linkar a política de privacidade quando existir (hoje o site não tem). */}
+        parceria. Veja a{" "}
+        <Link href="/privacidade" className="underline underline-offset-2 hover:text-zinc-900">
+          política de privacidade
+        </Link>
+        .
       </p>
     </form>
   );

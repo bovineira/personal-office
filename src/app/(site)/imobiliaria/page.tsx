@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { AdvantagesShowcase } from "@/components/landing/AdvantagesShowcase";
 import { PartnerForm } from "@/components/landing/PartnerForm";
 import { OFFICE_ADDRESS_SHORT } from "@/lib/location";
@@ -182,7 +183,7 @@ export default function ImobiliariaPage() {
             {OFFICE_ADDRESS_SHORT}
           </address>
           <p className="mt-2 text-center text-sm text-white/60">
-            © {new Date().getFullYear()} Personal Office. Todos os direitos reservados.
+            © {new Date().getFullYear()} Personal Office. Todos os direitos reservados. · <Link href="/privacidade" className="inline-block py-2 underline underline-offset-2 hover:opacity-80">Política de privacidade</Link>
           </p>
         </div>
       </footer>

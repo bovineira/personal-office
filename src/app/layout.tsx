@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { AvisoCookies } from "@/components/AvisoCookies";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -41,6 +42,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-zinc-50 text-zinc-900">
         {children}
+        <AvisoCookies />
       </body>
     </html>
   );

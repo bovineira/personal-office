@@ -28,6 +28,8 @@ export function BarraFixa() {
   return (
     <div
       inert={!visivel}
+      data-barra-fixa
+      data-visivel={visivel}
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#062C35]/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-300 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:rounded-3xl lg:border lg:p-3 ${
         visivel ? "translate-y-0" : "translate-y-[130%]"
       }`}
