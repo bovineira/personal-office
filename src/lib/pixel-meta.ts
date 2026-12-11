@@ -3,8 +3,9 @@
  *
  * - PageView em toda página (também na troca de página sem recarregar).
  * - ViewContent nas páginas de oferta, com o valor de referência.
- * - Contact em todo clique em link wa.me, com um eventID único: o mesmo ID poderá ir pela API de
- *   Conversões no futuro, e o Meta conta o clique uma vez só.
+ * - Contact e Subscribe em todo clique em link wa.me (menos na /imobiliaria), com eventID único
+ *   (o do Subscribe termina em "-sub"): o mesmo ID poderá ir pela API de Conversões no futuro,
+ *   e o Meta conta cada evento uma vez só.
  *
  * Só carrega o Pixel de verdade no domínio publicado. Em localhost e nas prévias da Vercel os
  * eventos vão para `window.__pixelTeste` e para o console, sem sair do navegador.
@@ -114,21 +115,42 @@ function rotuloDoBotao(link: HTMLAnchorElement) {
   return (rotulo || "WhatsApp").slice(0, 80);
 }
 
+/**
+ * Valor do Subscribe por página (R$/mês). Só a página de assinatura tem preço fechado; nas outras
+ * o Subscribe vai sem valor.
+ */
+const VALOR_DO_SUBSCRIBE: Record<string, number> = {
+  "/assinatura-metaads": 200,
+};
+
+/** Páginas onde o clique no WhatsApp não conta como Contact nem Subscribe (lead de corretor). */
+const SEM_EVENTO_DE_CLIQUE = ["/imobiliaria"];
+
 function aoClicar(evento: MouseEvent) {
   if (evento.type === "auxclick" && evento.button !== 1) return;
   const alvo = evento.target;
   if (!(alvo instanceof Element)) return;
   const link = alvo.closest<HTMLAnchorElement>('a[href*="wa.me/"]');
   if (!link) return;
+  const pagina = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (SEM_EVENTO_DE_CLIQUE.includes(pagina)) return;
+
+  const parametros = {
+    content_name: window.location.pathname,
+    content_category: rotuloDoBotao(link),
+    cta_id: link.id || "sem-id",
+  };
+  const eventId = novoEventId();
+  fbq("track", "Contact", parametros, { eventID: eventId });
+
+  // Subscribe no mesmo clique: o Meta aceita campanha de Vendas otimizando por Subscribe (pela API
+  // não aceita por Contact). eventID = o do Contact + "-sub", para a futura API de Conversões.
+  const valor = VALOR_DO_SUBSCRIBE[pagina];
   fbq(
     "track",
-    "Contact",
-    {
-      content_name: window.location.pathname,
-      content_category: rotuloDoBotao(link),
-      cta_id: link.id || "sem-id",
-    },
-    { eventID: novoEventId() },
+    "Subscribe",
+    valor ? { ...parametros, value: valor, currency: "BRL" } : parametros,
+    { eventID: `${eventId}-sub` },
   );
 }
 
@@ -140,7 +162,7 @@ export function recusarPixel() {
   w.fbq = () => {};
 }
 
-/** Contact em todo clique (normal ou com o botão do meio) em link wa.me do site. */
+/** Contact e Subscribe em todo clique (normal ou com o botão do meio) em link wa.me do site. */
 export function ouvirCliquesNoWhatsApp() {
   document.addEventListener("click", aoClicar, { capture: true });
   document.addEventListener("auxclick", aoClicar, { capture: true });
